@@ -1,0 +1,99 @@
+<!-- NOTE: This page is in MediaWiki format, rather than Markdown format.
+  -->
+== Configuration ==
+BTM configuration settings are stored in a `Configuration` object. It can be obtained by calling `TransactionManagerServices.getConfiguration()`. All settings are documented in the javadoc and you should refer to it to know what can be configured.
+
+=== How to configure BTM ===
+The `Configuration` object is implemented with sensible default settings. For a first time user, all default settings are good enough. After the initial testing phase, you might want to change some settings. This can be done in two ways: via a properties configuration file or by setting values directly on the `Configuration` object.
+
+==== The properties configuration file ====
+You can create a properties file in which you'll set some configuration settings. All the ones you omit will keep their default value.
+
+The file can be stored anywhere on the file system in which case you need to set the `bitronix.tm.configuration` system property to tell BTM where the file lies. This is generally done by adding a `-D` argument to the virtual machine's command line:
+    java -Dbitronix.tm.configuration=./my-btm-config.properties MyClass
+
+Another way is to call the properties file `bitronix-default-config.properties` and store it at the root of your classpath.
+
+The properties file is in the default format `key=value`. Ant-like references (`${some.property.name}`) to other properties or to system properties (defined with `-D` on the command line) are supported.
+
+==== Setting values directly on the Configuration object ====
+You can call any setter you want on the object you get from the call to `TransactionManagerServices.getConfiguration()`. This is convenient if you do not want to use the properties file to configure BTM but want to leverage - for instance - Spring instead.  Since the Configuration object is a singleton, there is no need to pass it to any other object, BTM will pick it up at startup.
+
+    Configuration conf = TransactionManagerServices.getConfiguration();
+    conf.setServerId("jvm-1");
+    conf.setLogPart1Filename("./tx-logs/part1.btm");
+    conf.setLogPart2Filename("./tx-logs/part2.btm");
+
+==== Transaction engine settings ====
+These configurable properties are related to the transaction manager's core.
+===== bitronix.tm.serverId =====
+A stable ASCII string that must uniquely identify this TM instance. It must not exceed 51 characters or it will be truncated.
+{| style="border-collapse: collapse; border: 1px solid #000;"
+|- align="left"
+|nowrap="true"|Configuration object property || serverId
+|- align="left"
+|nowrap="true"|Default || The machine's IP address but that's unsafe for production usage
+|}
+
+===== bitronix.tm.2pc.async =====
+Should two phase commit be executed asynchronously? Asynchronous two phase commit will improve 2PC execution time when there are many resources enlisted in transactions but can be very CPU intensive when used on JDK 1.4 without the java.util.concurrent backport implementation available on the classpath. It also makes debugging more complex.
+{| style="border-collapse: collapse; border: 1px solid #000;"
+|- align="left"
+|nowrap="true"|Configuration object property || asynchronous2Pc
+|- align="left"
+|nowrap="true"|Default || false
+|}
+
+===== bitronix.tm.2pc.warnAboutZeroResourceTransactions =====
+Should transactions executed without a single enlisted resource result in a warning or not? Most of the time transactions executed with no enlisted resource reflect a bug or a mis-configuration somewhere.
+{| style="border-collapse: collapse; border: 1px solid #000;"
+|- align="left"
+|nowrap="true"|Configuration object property || warnAboutZeroResourceTransaction
+|- align="left"
+|nowrap="true"|Default || true
+|}
+
+===== bitronix.tm.2pc.debugZeroResourceTransactions =====
+Should creation and commit call stacks of transactions executed without a single enlisted resource tracked and logged or not? This is a companion to warnAboutZeroResourceTransaction where the transaction creation and commit call stacks could help you identify the culprit code.
+{| style="border-collapse: collapse; border: 1px solid #000;"
+|- align="left"
+|nowrap="true"|Configuration object property || debugZeroResourceTransaction
+|- align="left"
+|nowrap="true"|Default || false
+|}
+
+===== bitronix.tm.disableJmx =====
+The transaction manager registers objects in the JMX registry by default if available. Set this to true to never register JMX objects.
+{| style="border-collapse: collapse; border: 1px solid #000;"
+|- align="left"
+|nowrap="true"|Configuration object property || disableJmx
+|- align="left"
+|nowrap="true"|Default || false
+|}
+
+===== bitronix.tm.jndi.userTransactionName =====
+The name under which the transaction manager will be bound in the internal JNDI provider.
+{| style="border-collapse: collapse; border: 1px solid #000;"
+|- align="left"
+|nowrap="true"|Configuration object property || jndiUserTransactionName
+|- align="left"
+|nowrap="true"|Default || java:comp/UserTransaction
+|}
+
+===== bitronix.tm.allowMultipleLrc =====
+Should the transaction manager allow multiple LRC resources to be enlisted into the same transaction? Having multiple LRC resources participate in a transaction gives up the recovery guarantee but sometimes is useful in development mode.
+{| style="border-collapse: collapse; border: 1px solid #000;"
+|- align="left"
+|nowrap="true"|Configuration object property || allowMultipleLrc
+|- align="left"
+|nowrap="true"|Default || false
+|}
+
+===== bitronix.tm.currentNodeOnlyRecovery =====
+Set this to true if you run multiple instances of the transaction manager on the same JMS and JDBC resources to avoid the recovery process to try to recover transactions started by another node.
+{| style="border-collapse: collapse; border: 1px solid #000;"
+|- align="left"
+|nowrap="true"|Configuration object property || currentNodeOnlyRecovery
+|- align="left"
+|nowrap="true"|Default || true
+|}
