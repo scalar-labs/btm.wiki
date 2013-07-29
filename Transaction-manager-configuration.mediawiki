@@ -175,3 +175,54 @@ Should transactions be appended to the log in a single-threaded fashion similar 
 |- align="left"
 |nowrap="true"|Default || false
 |}
+
+-------------------------------------------------------------
+
+==== Timers settings ====
+The transaction manager heavily relies on timeouts. All of them can be configured.
+
+===== bitronix.tm.timer.defaultTransactionTimeout =====
+Default transaction timeout in seconds.
+{| style="border-collapse: collapse; border: 1px solid #000;"
+|- align="left"
+|nowrap="true"|Configuration object property || defaultTransactionTimeout
+|- align="left"
+|nowrap="true"|Default || 60
+|}
+
+===== bitronix.tm.timer.gracefulShutdownInterval =====
+Maximum amount of seconds the TM will wait for transactions to get done before aborting them at shutdown time.
+{| style="border-collapse: collapse; border: 1px solid #000;"
+|- align="left"
+|nowrap="true"|Configuration object property || gracefulShutdownInterval
+|- align="left"
+|nowrap="true"|Default || 60
+|}
+
+===== bitronix.tm.timer.backgroundRecoveryIntervalSeconds =====
+Interval in seconds at which to run the recovery process in the background. Cannot be disabled.
+{| style="border-collapse: collapse; border: 1px solid #000;"
+|- align="left"
+|nowrap="true"|Configuration object property || backgroundRecoveryIntervalSeconds
+|- align="left"
+|nowrap="true"|Default || 60
+|}
+
+-------------------------------------------------------------
+
+==== Resource Loader Settings ====
+The resource loader loads and configures XA resources using configuration stored in a properties file. See the Resource Loader page for more details.
+
+===== bitronix.tm.resource.configuration =====
+Resource Loader configuration file name.
+{| style="border-collapse: collapse; border: 1px solid #000;"
+|- align="left"
+|nowrap="true"|Configuration object property || resourceConfigurationFilename
+|- align="left"
+|nowrap="true"|Default || none (''optional'')
+|}
+
+-------------------------------------------------------------
+
+==== Connection Pools Settings ====
+JDBC and JMS connection pools configuration are discussed in details in the JDBC pools configuration and the JMS pools configuration pages. Alternatively you can use the Resource Loader instead.
