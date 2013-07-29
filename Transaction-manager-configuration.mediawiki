@@ -2,23 +2,24 @@
   NOTE: This page is in MediaWiki format, rather than Markdown format.
   -->
 == Configuration ==
-BTM configuration settings are stored in a `Configuration` object. It can be obtained by calling `TransactionManagerServices.getConfiguration()`. All settings are documented in the javadoc and you should refer to it to know what can be configured.
+BTM configuration settings are stored in a <code>Configuration</code> object. It can be obtained by calling <code>TransactionManagerServices.getConfiguration()</code>. All settings are documented in the javadoc and you should refer to it to know what can be configured.
 
 === How to configure BTM ===
-The `Configuration` object is implemented with sensible default settings. For a first time user, all default settings are good enough. After the initial testing phase, you might want to change some settings. This can be done in two ways: via a properties configuration file or by setting values directly on the `Configuration` object.
+The <code>Configuration</code> object is implemented with sensible default settings. For a first time user, all default settings are good enough. After the initial testing phase, you might want to change some settings. This can be done in two ways: via a properties configuration file or by setting values directly on the <code>Configuration</code> object.
 
 ==== The properties configuration file ====
 You can create a properties file in which you'll set some configuration settings. All the ones you omit will keep their default value.
 
-The file can be stored anywhere on the file system in which case you need to set the `bitronix.tm.configuration` system property to tell BTM where the file lies. This is generally done by adding a `-D` argument to the virtual machine's command line:
+The file can be stored anywhere on the file system in which case you need to set the <code>bitronix.tm.configuration</code> system property to tell BTM where the file lies. This is generally done by adding a -D argument to the virtual machine's command line:
+
     java -Dbitronix.tm.configuration=./my-btm-config.properties MyClass
 
-Another way is to call the properties file `bitronix-default-config.properties` and store it at the root of your classpath.
+Another way is to call the properties file <code>bitronix-default-config.properties</code> and store it at the root of your classpath.
 
-The properties file is in the default format `key=value`. Ant-like references (`${some.property.name}`) to other properties or to system properties (defined with `-D` on the command line) are supported.
+The properties file is in the default format <code>key=value</code>. Ant-like references (<code>${some.property.name}</code>) to other properties or to system properties (defined with -D on the command line) are supported.
 
 ==== Setting values directly on the Configuration object ====
-You can call any setter you want on the object you get from the call to `TransactionManagerServices.getConfiguration()`. This is convenient if you do not want to use the properties file to configure BTM but want to leverage - for instance - Spring instead.  Since the Configuration object is a singleton, there is no need to pass it to any other object, BTM will pick it up at startup.
+You can call any setter you want on the object you get from the call to <code>TransactionManagerServices.getConfiguration()</code>. This is convenient if you do not want to use the properties file to configure BTM but want to leverage - for instance - Spring instead.  Since the Configuration object is a singleton, there is no need to pass it to any other object, BTM will pick it up at startup.
 
     Configuration conf = TransactionManagerServices.getConfiguration();
     conf.setServerId("jvm-1");
