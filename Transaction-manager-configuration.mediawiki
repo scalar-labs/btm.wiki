@@ -25,6 +25,8 @@ You can call any setter you want on the object you get from the call to `Transac
     conf.setLogPart1Filename("./tx-logs/part1.btm");
     conf.setLogPart2Filename("./tx-logs/part2.btm");
 
+---------------------------------------------------------------
+
 ==== Transaction engine settings ====
 These configurable properties are related to the transaction manager's core.
 ===== bitronix.tm.serverId =====
