@@ -27,7 +27,7 @@ You can call any setter you want on the object you get from the call to `Transac
 
 ---------------------------------------------------------------
 
-==== Transaction engine settings ====
+==== Transaction Engine Settings ====
 These configurable properties are related to the transaction manager's core.
 ===== bitronix.tm.serverId =====
 A stable ASCII string that must uniquely identify this TM instance. It must not exceed 51 characters or it will be truncated.
@@ -180,7 +180,7 @@ Should transactions be appended to the log in a single-threaded fashion similar 
 
 -------------------------------------------------------------
 
-==== Timers settings ====
+==== Timers Settings ====
 The transaction manager heavily relies on timeouts. All of them can be configured.
 
 ===== bitronix.tm.timer.defaultTransactionTimeout =====
