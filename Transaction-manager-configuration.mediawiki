@@ -1,4 +1,5 @@
-<!-- NOTE: This page is in MediaWiki format, rather than Markdown format.
+<!--
+  NOTE: This page is in MediaWiki format, rather than Markdown format.
   -->
 == Configuration ==
 BTM configuration settings are stored in a `Configuration` object. It can be obtained by calling `TransactionManagerServices.getConfiguration()`. All settings are documented in the javadoc and you should refer to it to know what can be configured.
@@ -96,4 +97,81 @@ Set this to true if you run multiple instances of the transaction manager on the
 |nowrap="true"|Configuration object property || currentNodeOnlyRecovery
 |- align="left"
 |nowrap="true"|Default || true
+|}
+
+-------------------------------------------------------------
+
+==== Journal Settings ====
+These configurable properties are related to the disk journal used to record recovery information.
+
+===== bitronix.tm.journal =====
+Set the journal to be used to record transaction logs. This can be any of disk, null or a class name. The disk journal is a classic implementation using two fixed-size files and disk forces, the null journal just allows one to disable logging. This can be useful to run tests. Do not use the null journal on production as without transaction logs, atomicity cannot be guaranteed.
+{| style="border-collapse: collapse; border: 1px solid #000;"
+|- align="left"
+|nowrap="true"|Configuration object property || journal
+|- align="left"
+|nowrap="true"|Default || disk
+|}
+
+===== bitronix.tm.journal.disk.logPart1Filename =====
+Journal fragment file 1.
+{| style="border-collapse: collapse; border: 1px solid #000;"
+|- align="left"
+|nowrap="true"|Configuration object property || logPart1Filename
+|- align="left"
+|nowrap="true"|Default || btm1.tlog
+|}
+
+===== bitronix.tm.journal.disk.logPart2Filename =====
+Journal fragment file 1.
+{| style="border-collapse: collapse; border: 1px solid #000;"
+|- align="left"
+|nowrap="true"|Configuration object property || logPart2Filename
+|- align="left"
+|nowrap="true"|Default || btm2.tlog
+|}
+
+===== bitronix.tm.journal.disk.forcedWriteEnabled =====
+Are logs forced to disk? **Do not set to false on production since without disk force, atomicity cannot be guaranteed.**
+{| style="border-collapse: collapse; border: 1px solid #000;"
+|- align="left"
+|nowrap="true"|Configuration object property || forcedWriteEnabled
+|- align="left"
+|nowrap="true"|Default || true
+|}
+
+===== bitronix.tm.journal.disk.maxLogSize =====
+Maximum size in megabytes of the journal fragments. Larger logs allow transactions to stay longer in-doubt but the TM pauses longer when a fragment is full.
+{| style="border-collapse: collapse; border: 1px solid #000;"
+|- align="left"
+|nowrap="true"|Configuration object property || maxLogSize
+|- align="left"
+|nowrap="true"|Default || 2
+|}
+
+===== bitronix.tm.journal.disk.filterLogStatus =====
+Should only mandatory logs be written? Enabling this parameter lowers space usage of the fragments but makes debugging more complex.
+{| style="border-collapse: collapse; border: 1px solid #000;"
+|- align="left"
+|nowrap="true"|Configuration object property || filterLogStatus
+|- align="left"
+|nowrap="true"|Default || false
+|}
+
+===== bitronix.tm.journal.disk.skipCorruptedLogs =====
+Should corrupted transactions log entries be skipped? Use only at last resort when all you have to recover is a pair of corrupted files.
+{| style="border-collapse: collapse; border: 1px solid #000;"
+|- align="left"
+|nowrap="true"|Configuration object property || skipCorruptedLogs
+|- align="left"
+|nowrap="true"|Default || false
+|}
+
+===== bitronix.tm.conservativeJournaling =====
+Should transactions be appended to the log in a single-threaded fashion similar to BTM 2.x?  Setting conservative journaling can have a large impact on performance and should only be set to workaround a bug in the new BTM 3.x parallel log appending support.
+{| style="border-collapse: collapse; border: 1px solid #000;"
+|- align="left"
+|nowrap="true"|Configuration object property || conservativeJournaling
+|- align="left"
+|nowrap="true"|Default || false
 |}
