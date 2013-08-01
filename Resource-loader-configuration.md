@@ -20,7 +20,7 @@ To configure a JDBC pool, create a set of properties:
 (B) is an arbitrary name used to group a set of properties together.<br/>
 (C) is a javabean property of ``bitronix.tm.resource.jdbc.PoolingDataSource``.<br/>
 
-Refer to the ``PoolingDataSource`` javadoc or to the JDBC configuration page to know what properties can be set.
+Refer to the ``PoolingDataSource`` javadoc or to the [JDBC configuration page](https://github.com/bitronix/btm/wiki/JDBC-pools-configuration) to know what properties can be set.
 
 ### Configuring a JMS pool ###
 You can configure a JMS connection pool that wraps JMS server's ``javax.jms.XAConnectionFactory`` implementation and presents it to the user as a ``javax.jms.ConnectionFactory``, much like with the API or for JDBC.
