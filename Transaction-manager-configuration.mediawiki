@@ -214,7 +214,7 @@ Interval in seconds at which to run the recovery process in the background. Cann
 -------------------------------------------------------------
 
 ==== Resource Loader Settings ====
-The resource loader loads and configures XA resources using configuration stored in a properties file. See the Resource Loader page for more details.
+The resource loader loads and configures XA resources using configuration stored in a properties file. See the [https://github.com/bitronix/btm/wiki/Resource-loader-configuration Resource Loader] page for more details.
 
 ===== bitronix.tm.resource.configuration =====
 Resource Loader configuration file name.
@@ -228,4 +228,4 @@ Resource Loader configuration file name.
 -------------------------------------------------------------
 
 ==== Connection Pools Settings ====
-JDBC and JMS connection pools configuration are discussed in details in the JDBC pools configuration and the JMS pools configuration pages. Alternatively you can use the Resource Loader instead.
+JDBC and JMS connection pools configuration are discussed in details in the JDBC pools configuration and the JMS pools configuration pages. Alternatively you can use the [https://github.com/bitronix/btm/wiki/Resource-loader-configuration Resource Loader] instead.
