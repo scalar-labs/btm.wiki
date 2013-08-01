@@ -228,4 +228,4 @@ Resource Loader configuration file name.
 -------------------------------------------------------------
 
 ==== Connection Pools Settings ====
-JDBC and JMS connection pools configuration are discussed in details in the JDBC pools configuration and the JMS pools configuration pages. Alternatively you can use the [https://github.com/bitronix/btm/wiki/Resource-loader-configuration Resource Loader] instead.
+JDBC and JMS connection pools configuration are discussed in details in the [https://github.com/bitronix/btm/wiki/JDBC-pools-configuration JDBC pools configuration] and the JMS pools configuration pages. Alternatively you can use the [https://github.com/bitronix/btm/wiki/Resource-loader-configuration Resource Loader] instead.
