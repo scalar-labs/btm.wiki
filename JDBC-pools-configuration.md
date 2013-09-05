@@ -32,11 +32,16 @@ This parameter controls how long (in seconds) the pool waits between attempts to
 ##### shareTransactionConnections #####
 By default, whenever a thread requests a connection from the DataSource, BTM will issue a new connection.  All connections issued are bound into the same transaction context.  Depending on the design of the user's application, this behavior can result in a large number of connections to the database -- and in the case of a database such as PostgreSQL, which uses one process per-connection this places a fairly heavy burden on the database.  Setting this option to true will enable a thread-associated connection cache.  With this option enabled, no matter how many times a thread requests a connection from the DataSource, BTM will return a single connection.  Because connections can be shared within the context of a transaction, this provides a more efficient use of connection resources.  A positive benefit of a single connection per thread is that the prepared statement cache (which is per-connection) is also made more efficient.  Lastly, another benefit is that because connections are shared within the same thread, the overhead of establishing and testing a new connection to the database is avoided, which significantly improves the performance of some access patterns.  Of course, BTM will still ensure correctness whenever this parameter is set to true.  __While the default value of this property is ``false`` for backward compatibility, the recommended setting is ``true``.__  Default value: false.
 
+##### enableJdbc4ConnectionTest #####
+If your JDBC driver supports JDBC4, this method of testing the connection is likely much more efficient than using the testQuery parameter.  In the case of a testQuery, the query must be sent to the DB server, parsed, and executed before the connection can be used.  JDBC4 exposes a method by which a driver can make its own determination of connectivity (possibly whether the socket is still connected, etc.).  The default value of this property is false.
+
 ##### deferConnectionRelease #####
+Set this parameter to false if the vendor's XADataSource implementation supports transactions interleaving.  Default value: false
 
 ##### useTmJoin #####
 
 ##### automaticEnlistingEnabled #####
+This parameter controls whether connections from the PoolingDataSource are automatically enlisted/delisted into the XA transactions. If this is set to ``false`` then have to enlist XAResource objects manually into the Transaction objects for them to participate in XA transactions.  Default value: ``true``.
 
 ##### allowLocalTransactions #####
 
@@ -47,3 +52,4 @@ By default, whenever a thread requests a connection from the DataSource, BTM wil
 ##### ignoreRecoveryFailures #####
 
 ##### disabled #####
+This parameter controls whether this DataSource configuration is disabled or enabled.  Default value: ``false``.
