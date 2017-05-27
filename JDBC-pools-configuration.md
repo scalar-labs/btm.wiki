@@ -12,7 +12,7 @@ This parameter controls how long (in seconds) the pool waits between attempts to
 This parameter controls how long (in seconds) a request for a connection from the pool will block before being aborted (and an exception thrown).  Default value: 30.
 
 ##### allowLocalTransactions #####
-This parameter is used to adjust whether or now you want to be able to run SQL statements outside of XA transactions scope. Defaults value: ``false``.
+This parameter is used to adjust whether or not you want to be able to run SQL statements outside of XA transactions scope. Defaults value: ``false``.
 
 ##### applyTransactionTimeout #####
 Should the transaction timeout be passed to the resource via ``XAResource.setTransactionTimeout()``? Default value: ``false``.
